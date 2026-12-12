@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktikum jQuery Logic</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f1ea; margin: 0; padding: 30px; color: #333; }
+    h1 { text-align: center; color: #141313; }
+    .section { background: #fff; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 700px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h2 { color: #0c0c0c; margin-top: 0; }
+    input { padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 8px 16px; background: #0a0a0a; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #121212; }
+    #hasil, #pesanStok { margin-top: 12px; font-weight: bold; }
+    .wadah { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+    .kotak { width: 140px; height: 70px; display: flex; align-items: center; justify-content: center; text-align: center; background: #e0e0e0; border-radius: 8px; }
+    .barang { padding: 10px 14px; margin-bottom: 8px; background: #eeeeee; border-radius: 6px; }
+    .status { font-weight: bold; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Praktikum jQuery Logic</h1>
+
+  <!-- Soal 1 -->
+  <div class="section">
+    <h2>1. Cek Kelulusan Mahasiswa</h2>
+    <input type="text" id="nilai" placeholder="Masukkan nilai (0-100)">
+    <button id="cekNilai">Cek Nilai</button>
+    <p id="hasil"></p>
+  </div>
+
+  <!-- Soal 2 -->
+  <div class="section">
+    <h2>2. Mengubah Warna Semua Kotak</h2>
+    <div class="wadah">
+      <div class="kotak">Pemrograman Web</div>
+      <div class="kotak">Basis Data</div>
+      <div class="kotak">Algoritma</div>
+      <div class="kotak">Jaringan Komputer</div>
+    </div>
+    <button id="ubahWarna">Ubah Semua Warna</button>
+  </div>
+
+  <!-- Soal 3 -->
+  <div class="section">
+    <h2>3. Cek Stok Barang</h2>
+    <div class="barang" data-stok="12">Laptop</div>
+    <div class="barang" data-stok="0">Mouse</div>
+    <div class="barang" data-stok="3">Keyboard</div>
+    <div class="barang" data-stok="7">Monitor</div>
+    <button id="cekStok">Cek Stok</button>
+    <p id="pesanStok"></p>
+  </div>
+
+  <!-- jQuery harus dimuat lebih dulu, baru berkas kode Anda -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js.quary.js"></script>
+
+</body>
+</html>

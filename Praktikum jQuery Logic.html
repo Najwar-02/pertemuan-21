@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praktikum jQuery Logic</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f1ea; margin: 0; padding: 30px; color: #100f0f; }
+    h1 { text-align: center; color: #070707; }
+    .section { background: #fff; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 700px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h2 { color: #0b0b0b; margin-top: 0; }
+    input { padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 8px 16px; background: #0a0a0a; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #060606; }
+    #hasil, #pesanStok { margin-top: 12px; font-weight: bold; }
+    .wadah { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+    .kotak { width: 140px; height: 70px; display: flex; align-items: center; justify-content: center; text-align: center; background: #e0e0e0; border-radius: 8px; }
+    .barang { padding: 10px 14px; margin-bottom: 8px; background: #eeeeee; border-radius: 6px; }
+    .status { font-weight: bold; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Praktikum jQuery Logic</h1>
+
+  <!-- Soal 1 -->
+  <div class="section">
+    <h2>1. Cek Kelulusan Mahasiswa</h2>
+    <input type="text" id="nilai" placeholder="Masukkan nilai (0-100)">
+    <button id="cekNilai">Cek Nilai</button>
+    <p id="hasil"></p>
+  </div>
+
+  <!-- Soal 2 -->
+  <div class="section">
+    <h2>2. Mengubah Warna Semua Kotak</h2>
+    <div class="wadah">
+      <div class="kotak">Pemrograman Web</div>
+      <div class="kotak">Basis Data</div>
+      <div class="kotak">Algoritma</div>
+      <div class="kotak">Jaringan Komputer</div>
+    </div>
+    <button id="ubahWarna">Ubah Semua Warna</button>
+  </div>
+
+  <!-- Soal 3 -->
+  <div class="section">
+    <h2>3. Cek Stok Barang</h2>
+    <div class="barang" data-stok="12">Laptop</div>
+    <div class="barang" data-stok="0">Mouse</div>
+    <div class="barang" data-stok="3">Keyboard</div>
+    <div class="barang" data-stok="7">Monitor</div>
+    <button id="cekStok">Cek Stok</button>
+    <p id="pesanStok"></p>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+
+      // ===== Soal 1 – IF ELSE: Cek Kelulusan Mahasiswa =====
+      $("#cekNilai").click(function () {
+        let input = $("#nilai").val().trim();
+        let nilai = Number(input);
+
+        if (input === "" || isNaN(nilai) || nilai < 0 || nilai > 100) {
+          $("#hasil").text("Masukkan nilai yang valid antara 0 sampai 100!")
+                     .css("color", "red");
+        } else if (nilai >= 60) {
+          $("#hasil").text("Selamat, Anda LULUS!")
+                     .css("color", "green");
+        } else {
+          $("#hasil").text("Maaf, Anda TIDAK LULUS!")
+                     .css("color", "red");
+        }
+      });
+
+      // ===== Soal 2 – EACH: Mengubah Warna Semua Kotak =====
+      $("#ubahWarna").click(function () {
+        $(".kotak").each(function () {
+          $(this).css("background-color", "yellow");
+        });
+      });
+
+      // ===== Soal 3 – EACH dan IF ELSE: Cek Stok Barang =====
+      $("#cekStok").click(function () {
+        $(".barang").each(function () {
+          let stok = Number($(this).data("stok"));
+
+          // Hapus status sebelumnya agar tulisan tidak berulang
+          $(this).find(".status").remove();
+
+          if (stok === 0) {
+            $(this).append('<span class="status"> - Habis</span>');
+            $(this).css("background-color", "pink");
+          } else if (stok < 5) {
+            $(this).append('<span class="status"> - Stok Menipis</span>');
+            $(this).css("background-color", "yellow");
+          } else {
+            $(this).append('<span class="status"> - Tersedia</span>');
+            $(this).css("background-color", "lightgreen");
+          }
+        });
+
+        $("#pesanStok").text("Pemeriksaan stok selesai!");
+      });
+
+    });
+  </script>
+
+</body>
+</html>
